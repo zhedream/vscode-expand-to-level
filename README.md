@@ -56,6 +56,11 @@ function other() {           // 不受影响
 ## 开发
 
 ```bash
+
+# 生成基础代码
+pnpm install -g yo generator-code
+yo code
+
 # 安装依赖
 pnpm install
 
@@ -64,6 +69,9 @@ pnpm run compile
 
 # 监听模式
 pnpm run watch
+
+# 打包 vsix
+vsce package
 ```
 
 按 `F5` 启动调试。
