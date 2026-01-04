@@ -1,71 +1,73 @@
-# expand-to-level README
+# Expand to Level
 
-This is the README for your extension "expand-to-level". After writing up a brief description, we recommend including the following sections.
+JetBrains 风格的"展开到级别"功能，以光标所在代码块为作用域进行折叠/展开操作。
 
-## Features
+## 功能特性
 
-Describe specific features of your extension including screenshots of your extension in action. Image paths are relative to this README file.
+与 VSCode 内置的 `Fold Level X` 命令不同，本扩展：
 
-For example if there is an image subfolder under your extension project workspace:
+- **局部作用域**：仅影响光标所在的代码块，不会影响其他代码块
+- **相对深度**：按相对于当前代码块的深度进行折叠，而非全局绝对深度
 
-\!\[feature X\]\(images/feature-x.png\)
+### 示例
 
-> Tip: Many popular extensions utilize animations. This is an excellent way to show off your extension! We recommend short, focused animations that are easy to follow.
+```javascript
+function outer() {           // 光标在这里，相对级别 0
+  function inner1() {        // 相对级别 1
+    if (condition) {         // 相对级别 2
+      for (let i...) {       // 相对级别 3
+      }
+    }
+  }
+  function inner2() {        // 相对级别 1
+    // ...
+  }
+}
 
-## Requirements
+function other() {           // 不受影响
+  // ...
+}
+```
 
-If you have any requirements or dependencies, add a section describing those and how to install and configure them.
+当光标在 `outer` 函数内时，按 `Ctrl+NumPad2`：
+- `inner1` 和 `inner2` 展开（级别 1）
+- `if` 块展开（级别 2）
+- `for` 块折叠（级别 3，超过目标级别）
+- `other` 函数不受影响
 
-## Extension Settings
+## 快捷键
 
-Include if your extension adds any VS Code settings through the `contributes.configuration` extension point.
+| 命令 | Windows | Mac |
+|------|---------|-----|
+| 展开到级别 1 | `Ctrl+NumPad1` | `Cmd+NumPad1` |
+| 展开到级别 2 | `Ctrl+NumPad2` | `Cmd+NumPad2` |
+| 展开到级别 3 | `Ctrl+NumPad3` | `Cmd+NumPad3` |
+| 展开到级别 4 | `Ctrl+NumPad4` | `Cmd+NumPad4` |
+| 展开到级别 5 | `Ctrl+NumPad5` | `Cmd+NumPad5` |
 
-For example:
+## 命令
 
-This extension contributes the following settings:
+- `Expand to Level: Level 1` - 展开到级别 1
+- `Expand to Level: Level 2` - 展开到级别 2
+- `Expand to Level: Level 3` - 展开到级别 3
+- `Expand to Level: Level 4` - 展开到级别 4
+- `Expand to Level: Level 5` - 展开到级别 5
 
-* `myExtension.enable`: Enable/disable this extension.
-* `myExtension.thing`: Set to `blah` to do something.
+## 开发
 
-## Known Issues
+```bash
+# 安装依赖
+pnpm install
 
-Calling out known issues can help limit users opening duplicate issues against your extension.
+# 编译
+pnpm run compile
 
-## Release Notes
+# 监听模式
+pnpm run watch
+```
 
-Users appreciate release notes as you update your extension.
+按 `F5` 启动调试。
 
-### 1.0.0
+## License
 
-Initial release of ...
-
-### 1.0.1
-
-Fixed issue #.
-
-### 1.1.0
-
-Added features X, Y, and Z.
-
----
-
-## Following extension guidelines
-
-Ensure that you've read through the extensions guidelines and follow the best practices for creating your extension.
-
-* [Extension Guidelines](https://code.visualstudio.com/api/references/extension-guidelines)
-
-## Working with Markdown
-
-You can author your README using Visual Studio Code. Here are some useful editor keyboard shortcuts:
-
-* Split the editor (`Cmd+\` on macOS or `Ctrl+\` on Windows and Linux).
-* Toggle preview (`Shift+Cmd+V` on macOS or `Shift+Ctrl+V` on Windows and Linux).
-* Press `Ctrl+Space` (Windows, Linux, macOS) to see a list of Markdown snippets.
-
-## For more information
-
-* [Visual Studio Code's Markdown Support](http://code.visualstudio.com/docs/languages/markdown)
-* [Markdown Syntax Reference](https://help.github.com/articles/markdown-basics/)
-
-**Enjoy!**
+MIT

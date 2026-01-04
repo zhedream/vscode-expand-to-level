@@ -4,7 +4,7 @@
   "description": "JetBrains风格的展开到级别功能",
   "version": "0.0.1",
   "engines": {
-    "vscode": "^1.107.0"
+    "vscode": "^1.106.0"
   },
   "categories": [
     "Other"
@@ -14,8 +14,56 @@
   "contributes": {
     "commands": [
       {
-        "command": "expand-to-level.helloWorld",
-        "title": "Hello World"
+        "command": "expandToLevel.level1",
+        "title": "Expand to Level: Level 1"
+      },
+      {
+        "command": "expandToLevel.level2",
+        "title": "Expand to Level: Level 2"
+      },
+      {
+        "command": "expandToLevel.level3",
+        "title": "Expand to Level: Level 3"
+      },
+      {
+        "command": "expandToLevel.level4",
+        "title": "Expand to Level: Level 4"
+      },
+      {
+        "command": "expandToLevel.level5",
+        "title": "Expand to Level: Level 5"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "expandToLevel.level1",
+        "key": "ctrl+numpad1",
+        "mac": "cmd+numpad1",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "expandToLevel.level2",
+        "key": "ctrl+numpad2",
+        "mac": "cmd+numpad2",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "expandToLevel.level3",
+        "key": "ctrl+numpad3",
+        "mac": "cmd+numpad3",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "expandToLevel.level4",
+        "key": "ctrl+numpad4",
+        "mac": "cmd+numpad4",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "expandToLevel.level5",
+        "key": "ctrl+numpad5",
+        "mac": "cmd+numpad5",
+        "when": "editorTextFocus"
       }
     ]
   },
